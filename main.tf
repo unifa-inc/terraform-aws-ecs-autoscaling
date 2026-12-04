@@ -81,6 +81,8 @@ resource "aws_cloudwatch_metric_alarm" "cpu_high_scaling" {
 }
 
 resource "aws_cloudwatch_metric_alarm" "cpu_high_notification" {
+  count = var.enable_cpu_notification ? 1 : 0
+
   alarm_name          = "${local.high_alarm}_notification"
   comparison_operator = "GreaterThanOrEqualToThreshold"
   evaluation_periods  = var.cpu_evaluation_periods_notification
@@ -97,6 +99,12 @@ resource "aws_cloudwatch_metric_alarm" "cpu_high_notification" {
 
   alarm_actions = [var.alarm_sns_arn]
   ok_actions    = [var.alarm_sns_arn]
+}
+
+# 0.1.7 以前の state を引き継ぐ（count を付けたため。enable_cpu_notification = true なら作り直しにならない）
+moved {
+  from = aws_cloudwatch_metric_alarm.cpu_high_notification
+  to   = aws_cloudwatch_metric_alarm.cpu_high_notification[0]
 }
 
 resource "aws_cloudwatch_metric_alarm" "cpu_low_scaling" {
