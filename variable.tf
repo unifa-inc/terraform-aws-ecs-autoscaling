@@ -92,3 +92,9 @@ variable "alarm_sns_arn" {
   type        = string
   description = "Arn of alarm sns topic"
 }
+
+variable "enable_cpu_notification" {
+  type        = bool
+  default     = true
+  description = "Whether to create the CPU high alarm for notification. Scaling alarms are created regardless"
+}

@@ -38,6 +38,7 @@ No modules.
 | <a name="input_cpu_period"></a> [cpu\_period](#input\_cpu\_period) | CPU Period | `number` | `60` | no |
 | <a name="input_down_autoscaling_cooldown"></a> [down\_autoscaling\_cooldown](#input\_down\_autoscaling\_cooldown) | Down autoscaling cool down time | `number` | `null` | no |
 | <a name="input_down_cpu_threshold"></a> [down\_cpu\_threshold](#input\_down\_cpu\_threshold) | Down cpu threshold | `number` | `30` | no |
+| <a name="input_enable_cpu_notification"></a> [enable\_cpu\_notification](#input\_enable\_cpu\_notification) | Whether to create the CPU high alarm for notification. Scaling alarms are created regardless | `bool` | `true` | no |
 | <a name="input_max_capacity"></a> [max\_capacity](#input\_max\_capacity) | Max capacity of ecs service | `number` | `2` | no |
 | <a name="input_memory_alarm_statistic"></a> [memory\_alarm\_statistic](#input\_memory\_alarm\_statistic) | Memory Alarm Statistics | `string` | `Average` | no |
 | <a name="input_memory_evaluation_periods"></a> [memory\_evaluation\_periods](#input\_memory\_evaluation\_periods) | Memory Evaluation Periods | `number` | `2` | no |
